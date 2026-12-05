@@ -1,0 +1,6 @@
+{
+  "name": "NutraPol",
+  "description": "Next-generation cold-filtered protein formulas engineered for Gen Z athletes. Clean macros, zero chalky aftertaste, and Google-connected checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

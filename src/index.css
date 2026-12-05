@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+    --bg: #070709;
+    --card: #12090c;
+    --ink: #fafafa;
+    --mut: #b3a4a8;
+    --red: #ef4444;
+    --red-deep: #991b1b;
+    --line: rgba(239, 68, 68, 0.22);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: #070709;
+    color: #fafafa;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes shimmerGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: -250% 50%;
+  }
+}
+
+@keyframes heroGradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes periodicShine {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(160%) skewX(-20deg);
+  }
+}
+
+@keyframes pulseHalo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.shimmer-text-hero {
+  background: linear-gradient(100deg, #ffffff 15%, #ff6b78 40%, #ef4444 65%, #ffffff 90%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGradient 5.5s linear infinite;
+}
+
+.shimmer-text-dark {
+  background: linear-gradient(100deg, #ffffff 15%, #ff5c6c 45%, #dc2626 72%, #ffffff 95%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGradient 6s linear infinite;
+}
+
+.hero-animated-bg {
+  background: linear-gradient(125deg, #070709, #2b060e, #6b0f1c, #18060a, #070709);
+  background-size: 300% 300%;
+  animation: heroGradientShift 12s ease infinite;
+}
+
+.red-black-card {
+  background: linear-gradient(145deg, #161013 0%, #0d080a 55%, #1a070b 100%);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  animation: periodicShine 3.2s infinite;
+  pointer-events: none;
+}
+
+.cta-glow {
+  animation: pulseHalo 2.4s infinite;
+}
+
+.conic-ring-spin {
+  animation: spinSlow 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

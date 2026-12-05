@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NutraPol</string>
+    <string name="title_activity_main">NutraPol</string>
+    <string name="package_name">com.privilonhealthcare.nutrapol</string>
+    <string name="custom_url_scheme">com.privilonhealthcare.nutrapol</string>
+</resources>
